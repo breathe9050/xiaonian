@@ -67,6 +67,23 @@
     color: #9a8b93;
     letter-spacing: .06em;
   }
+  .counter {
+    margin: 0 0 18px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: #7d6f77;
+    letter-spacing: .04em;
+  }
+  .counter .num {
+    font-variant-numeric: tabular-nums;
+    color: #e88fa4;
+    font-weight: 600;
+  }
+  .counter .unit {
+    font-size: 12px;
+    color: #a99aa1;
+    margin: 0 2px 0 1px;
+  }
   .day {
     font-size: 12px;
     letter-spacing: .14em;
@@ -97,11 +114,42 @@
     <p class="line-strong">小年，我喜欢你。</p>
     <p class="line-soft">我爱你。</p>
 
+    <p class="counter" id="counter">在一起</p>
     <p class="day" id="day"></p>
     <div class="heart" aria-hidden="true">❤</div>
   </main>
 
 <script>
+  // 在一起的时间起点：2026-12-02
+  const START = new Date(2026, 11, 2, 0, 0, 0);
+
+  function pad(n, w) {
+    n = String(Math.max(0, Math.floor(n)));
+    while (n.length < w) n = '0' + n;
+    return n;
+  }
+
+  function tick() {
+    const now = new Date();
+    let ms = now - START;
+    if (ms < 0) ms = 0;
+
+    const totalSec = Math.floor(ms / 1000);
+    const days = Math.floor(totalSec / 86400);
+    const hours = Math.floor((totalSec % 86400) / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+
+    document.getElementById('counter').innerHTML =
+      '在一起 <span class="num">' + days + '</span><span class="unit">天</span>' +
+      '<span class="num">' + pad(hours, 2) + '</span><span class="unit">时</span>' +
+      '<span class="num">' + pad(mins, 2) + '</span><span class="unit">分</span>' +
+      '<span class="num">' + pad(secs, 2) + '</span><span class="unit">秒</span>';
+  }
+
+  tick();
+  setInterval(tick, 1000);
+
   const d = new Date();
   const week = ['日','一','二','三','四','五','六'][d.getDay()];
   document.getElementById('day').textContent =
