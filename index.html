@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>小宝</title>
+<style>
+  :root {
+    --pink: #f7b8c4;
+    --pink-soft: #ffe8ee;
+    --blue: #bcd8f0;
+    --ink: #4a4046;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, var(--pink-soft) 0%, #fff 45%, #eef6fc 100%);
+    color: var(--ink);
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    padding: 24px;
+  }
+  .card {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    padding: 40px 28px 32px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, .78);
+    box-shadow: 0 18px 50px rgba(247, 184, 196, .30), 0 2px 0 rgba(255,255,255,.8) inset;
+    backdrop-filter: blur(6px);
+  }
+  .name {
+    font-size: 30px;
+    letter-spacing: .18em;
+    margin: 0 0 6px;
+    color: #e88fa4;
+    text-indent: .18em;
+  }
+  .sub {
+    font-size: 13px;
+    letter-spacing: .22em;
+    color: #b9a7ae;
+    margin: 0 0 26px;
+    text-indent: .22em;
+  }
+  .line {
+    font-size: 17px;
+    line-height: 1.9;
+    margin: 0 0 26px;
+    color: #5c5058;
+  }
+  .day {
+    font-size: 12px;
+    letter-spacing: .14em;
+    color: #b9a7ae;
+  }
+  .heart {
+    margin-top: 18px;
+    font-size: 22px;
+    animation: beat 2.4s ease-in-out infinite;
+  }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); opacity: .75; }
+    50% { transform: scale(1.14); opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .heart { animation: none; } }
+  @media (max-width: 380px) {
+    .card { padding: 32px 20px 26px; }
+    .name { font-size: 26px; }
+    .line { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1 class="name">小宝</h1>
+    <p class="sub">xiaonian.love</p>
+
+    <p class="line">今天也要好好的。</p>
+
+    <p class="day" id="day"></p>
+    <div class="heart" aria-hidden="true">❤</div>
+  </main>
+
+<script>
+  const d = new Date();
+  const week = ['日','一','二','三','四','五','六'][d.getDay()];
+  document.getElementById('day').textContent =
+    `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日 · 星期${week}`;
+</script>
+</body>
+</html>
